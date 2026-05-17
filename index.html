@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WardrobeIQ — A smart wardrobe management app to organize your clothing, build outfits, and track your style.">
+  <title>WardrobeIQ — Smart Wardrobe Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👔</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i data-lucide="shirt" style="width:22px;height:22px;"></i></div>
+        <h2>WardrobeIQ</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" onclick="navigateTo('dashboard')">
+          <i data-lucide="layout-dashboard"></i> Dashboard
+        </button>
+        <button class="nav-item" data-view="wardrobe" onclick="navigateTo('wardrobe')">
+          <i data-lucide="shirt"></i> My Wardrobe
+        </button>
+        <button class="nav-item" data-view="outfit-builder" onclick="navigateTo('outfit-builder')">
+          <i data-lucide="wand-2"></i> Outfit Builder
+        </button>
+        <button class="nav-item" data-view="saved-outfits" onclick="navigateTo('saved-outfits')">
+          <i data-lucide="bookmark"></i> Saved Outfits
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <span style="font-size:0.8rem;color:var(--text-muted);">v1.0</span>
+        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <i data-lucide="sun"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area" id="main-content">
+      <!-- Dynamic content rendered here -->
+    </main>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modal-overlay"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- External Dependencies -->
+  <script src="https://unpkg.com/dexie@4.0.4/dist/dexie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- App Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/wardrobe.js"></script>
+  <script src="js/outfits.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
